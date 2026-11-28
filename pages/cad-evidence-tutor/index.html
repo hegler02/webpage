@@ -44,10 +44,12 @@ h1,h2,h3{color:var(--ink);font-weight:700;margin:0;text-wrap:balance}
 .display{font-size:52px;line-height:1.09;letter-spacing:-0.52px}
 .h2{font-size:36px;line-height:1.12;letter-spacing:-0.36px}
 .h3{font-size:22px;line-height:1.2}
-.lead{font-size:18px;line-height:1.5;color:var(--navy);margin:0}
+.lead{font-size:18px;line-height:1.5;color:var(--navy);margin:0;text-wrap:balance}
 .eyebrow{font-size:14px;font-weight:700;color:var(--brand);margin:0 0 16px}
 .muted{color:var(--graphite)}
-p{margin:0}
+.card .muted,.note{text-wrap:balance}
+.nw{white-space:nowrap}
+p,li{margin:0;text-wrap:pretty}  /* 끝줄에 한 어절만 남지 않게 */
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:var(--r);padding:12px 24px;font-size:16px;font-weight:700;
   text-decoration:none;border:1px solid transparent;line-height:1.4;cursor:pointer;font-family:inherit}
 .btn-brand{background:var(--brand);color:var(--paper)}
@@ -71,7 +73,7 @@ nav.top .btn{padding:8px 16px;font-size:14px;color:var(--paper)}
 .hero{padding:96px 0 var(--gap)}
 .hero .wrap{display:grid;grid-template-columns:1fr 480px;column-gap:64px;row-gap:40px;align-items:start}
 .hero-title{grid-column:1 / -1}
-.hero .lead{max-width:600px}
+.hero .lead{}
 .cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
 .claim{border:1px solid var(--ash);border-radius:var(--r);padding:28px 32px;background:var(--paper);view-transition-name:claim}
 .claim .lab{font-size:14px;font-weight:700;color:var(--steel);margin-bottom:12px}
@@ -86,7 +88,7 @@ nav.top .btn{padding:8px 16px;font-size:14px;color:var(--paper)}
 /* 구역 */
 section.block{padding:var(--gap) 0;border-top:1px solid var(--fog)}
 section.cloud{background:var(--cloud)}
-.head{max-width:760px;margin-bottom:40px}
+.head{margin-bottom:40px}
 .head .lead{margin-top:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
@@ -119,7 +121,7 @@ section[id]{scroll-margin-top:72px}  /* 고정 머리(64px)가 구역 제목을 
 /* 마지막 띠 */
 .band-end{background:var(--brand);color:var(--paper);padding:var(--gap) 0}
 .band-end .h2{color:var(--paper)}
-.band-end .lead{color:var(--paper);margin-top:16px;max-width:720px}
+.band-end .lead{color:var(--paper);margin-top:16px}
 .band-end .small{margin-top:20px;font-size:14px;opacity:.9}
 footer{padding:32px 0;font-size:14px;color:var(--graphite)}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
@@ -218,7 +220,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <div class="head rise">
         <p class="eyebrow">왜 튜터인가</p>
         <h2 class="h2">AI를 막지도, 대신 쓰게 두지도 않습니다</h2>
-        <p class="lead">AI 치팅으로 혼란스러운 지금, 금지와 대필 사이에 세 번째 길이 있습니다. AI가 묻고, 내가 판단하는 방식입니다.</p>
+        <p class="lead">AI 치팅으로 혼란스러운 지금, 금지와 대필 사이에 세 번째 길이 있습니다.<br>AI가 묻고, 내가 판단하는 방식입니다.</p>
       </div>
       <div class="grid3 ways">
         <div class="card rise"><p class="tag">금지</p><h3 class="h3">AI를 못 쓰게 하면</h3><p class="muted">앞으로 일하며 매일 만날 AI를 다루는 법을 배울 기회도 함께 사라집니다.</p></div>
@@ -254,7 +256,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <li><span class="k">대상</span><span class="v">누구·무엇을 조사했나요? 초안이 말한 범위와 같나요?</span></li>
         <li><span class="k">조건</span><span class="v">어떤 환경과 설정에서 나온 결과인가요?</span></li>
         <li><span class="k">측정값</span><span class="v">무엇을 어떤 단위로 세거나 쟀나요?</span></li>
-        <li><span class="k">동사</span><span class="v">원문도 초안만큼 강하게 단정했나요? ‘줄였다’와 ‘줄일 수 있다’는 달라요.</span></li>
+        <li><span class="k">동사</span><span class="v">원문도 초안만큼 강하게 단정했나요? <span class="nw">‘줄였다’와</span> <span class="nw">‘줄일 수 있다’는</span> 달라요.</span></li>
         <li><span class="k">전망과 실측</span><span class="v">실제로 해 본 결과인가요, 앞으로의 기대인가요?</span></li>
       </ol>
     </div>

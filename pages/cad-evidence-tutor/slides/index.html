@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD 과제 튜터 안내 슬라이드</title>
+<meta name="description" content="과제 튜터 스킬 받기와 Claude·Gemini·ChatGPT 설치, 첫 대화, 출처 확인, 내 말로 보고서 시작하기까지 14장으로 안내합니다.">
+<link rel="canonical" href="https://mirinaeman.com/pages/cad-evidence-tutor/slides/">
+<meta name="theme-color" content="#006376">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAD 과제 튜터 안내 슬라이드">
+<meta property="og:description" content="과제 튜터 스킬 받기와 Claude·Gemini·ChatGPT 설치, 첫 대화, 출처 확인, 내 말로 보고서 시작하기까지 14장으로 안내합니다.">
+<meta property="og:url" content="https://mirinaeman.com/pages/cad-evidence-tutor/slides/">
+<meta property="og:image" content="https://mirinaeman.com/pages/cad-evidence-tutor/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI와 함께 읽고, 판단은 내가 합니다 — CAD 과제 튜터 소개 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAD 과제 튜터 안내 슬라이드">
+<meta name="twitter:description" content="과제 튜터 스킬 받기와 Claude·Gemini·ChatGPT 설치, 첫 대화, 출처 확인, 내 말로 보고서 시작하기까지 14장으로 안내합니다.">
+<meta name="twitter:image" content="https://mirinaeman.com/pages/cad-evidence-tutor/og.jpg">
+<meta name="twitter:image:alt" content="AI와 함께 읽고, 판단은 내가 합니다 — CAD 과제 튜터 소개 화면">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>
+document.documentElement.classList.add('js');
+/* 소개 페이지의 초안 문장 카드가 1번 장면의 같은 카드로 이어지도록, 1번에서 시작할 때만 이름을 붙인다 */
+if (!location.hash || location.hash === '#1') document.documentElement.classList.add('vt-claim');
+</script>
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;font-style:normal;font-display:swap;src:url("../assets/fonts/Pretendard-Regular.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-style:normal;font-display:swap;src:url("../assets/fonts/Pretendard-Bold.subset.woff2") format("woff2")}
+
+/* 원본: Grammarly DESIGN.md 구조. 강조색은 동서울대학교 교색 #006376. 1920 무대에는 웹 크기를 약 1.7배로 키워 적용한다. */
+:root{
+  --brand:#006376; --brand-hover:#004b59; --brand-tint:rgba(0,99,118,.22);
+  --navy:#1f243c; --ink:#0e101a; --graphite:#545454; --steel:#707070;
+  --silver:#b7b7b7; --ash:#d9d9d9; --fog:#ebebeb; --cloud:#f5f5f5; --carbon:#1c1c1c; --paper:#ffffff;
+  --r:12px;            /* DESIGN 8px × 무대 배율 */
+  --t-display:88px; --l-display:1.09; --k-display:-0.88px;
+  --t-heading:62px; --l-heading:1.12; --k-heading:-0.62px;
+  --t-sub:36px; --l-sub:1.25;
+  --t-body:30px; --l-body:1.5;
+  --t-small:25px; --l-small:1.45;
+  --t-cap:21px; --l-cap:1.45;
+  --bar:72px;
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--cloud);color:var(--navy);font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",sans-serif;
+  word-break:keep-all;overflow-wrap:normal;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+code,.mono{font-family:"Pretendard",ui-monospace,monospace}
+
+/* ---------- 무대 ---------- */
+.viewport{position:fixed;left:0;right:0;top:0;bottom:var(--bar);overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--paper);
+  transform:translate(-50%,-50%) scale(var(--s,0.5));transform-origin:50% 50%;overflow:hidden}
+.scene{position:absolute;inset:0;padding:104px 128px 88px;visibility:hidden;background:var(--paper);display:flex;flex-direction:column}
+.scene.current{visibility:visible;z-index:2}
+.scene.leaving{visibility:visible;z-index:1}
+.js [data-step]:not(.on):not(.hl){visibility:hidden}  /* 형광펜은 띠만 단계로 공개하고 글자는 늘 보인다 */
+
+/* ---------- 글자 역할 ---------- */
+.eyebrow{font-size:var(--t-small);line-height:var(--l-small);font-weight:700;color:var(--brand);margin:0 0 20px}
+.display{font-size:var(--t-display);line-height:var(--l-display);letter-spacing:var(--k-display);font-weight:700;color:var(--ink);margin:0}
+.title{font-size:var(--t-heading);line-height:var(--l-heading);letter-spacing:var(--k-heading);font-weight:700;color:var(--ink);margin:0 0 48px}
+.lead{font-size:var(--t-sub);line-height:var(--l-sub);color:var(--navy);margin:0}
+.body{font-size:var(--t-body);line-height:var(--l-body);margin:0}
+.small{font-size:var(--t-small);line-height:var(--l-small);color:var(--graphite);margin:0}
+.cap{font-size:var(--t-cap);line-height:var(--l-cap);color:var(--graphite);margin:0}
+.label{font-size:var(--t-small);line-height:var(--l-small);font-weight:700;color:var(--graphite);margin:0}
+strong{font-weight:700;color:var(--ink)}
+
+/* ---------- 표면 ---------- */
+.card{background:var(--paper);border:1px solid var(--fog);border-radius:var(--r);padding:40px}
+.well{background:var(--cloud);border:1px solid var(--fog);border-radius:var(--r);padding:32px 40px}
+.ui{display:inline-block;font-weight:700;color:var(--ink);background:var(--cloud);border:1px solid var(--ash);border-radius:8px;padding:0 12px;line-height:1.35;white-space:nowrap}
+.sep{color:var(--steel);padding:0 6px}
+.file{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--ash);border-radius:var(--r);background:var(--paper);
+  padding:14px 22px;font-size:var(--t-small);font-weight:700;color:var(--ink);white-space:nowrap}
+.file svg{width:28px;height:28px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:14px;border-radius:var(--r);padding:20px 36px;font-size:var(--t-body);line-height:1.2;font-weight:700;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-brand{background:var(--brand);color:var(--paper)}
+.btn-brand:hover{background:var(--brand-hover)}
+.btn-line{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.btn-white{background:var(--paper);color:var(--brand)}
+.btn-ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
+.btn:focus-visible,.cbtn:focus-visible,.nbtn:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+
+/* 형광펜 스윕 (highlight-sweep) — 띠는 글자 뒤, 한 번에 한 구절 */
+.hl{position:relative;background:none;color:inherit;white-space:nowrap}
+.hl>.hl-band{position:absolute;left:-8px;right:-8px;bottom:.06em;height:.52em;background:var(--brand-tint);border-radius:4px;transform-origin:0 50%;transform:scaleX(0)}
+.hl>.hl-text{position:relative}
+.hl.on>.hl-band{transform:scaleX(1)}
+.hl.on.off>.hl-band{transform:scaleX(0)}
+
+/* ---------- 1 표지 ---------- */
+.cover{display:grid;grid-template-columns:1fr 720px;gap:96px;align-items:center;flex:1}
+.claim{border:1px solid var(--ash);border-radius:var(--r);padding:44px 48px;background:var(--paper)}
+.claim .label{color:var(--steel);margin-bottom:20px}
+.claim .q{font-size:44px;line-height:1.35;font-weight:700;color:var(--ink);margin:0}
+.claim .foot{margin-top:28px;font-size:var(--t-small);color:var(--brand);font-weight:700}
+.hint{margin-top:auto;font-size:var(--t-cap);color:var(--steel)}
+
+/* ---------- 2 이유 ---------- */
+.why{display:grid;grid-template-columns:1fr 600px;gap:80px;align-items:start}
+.claim.mini{padding:28px 32px}
+.claim.mini .q{font-size:30px;line-height:1.4}
+.claim.mini .label{font-size:var(--t-cap);margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px}
+.list{list-style:none;margin:20px 0 0;padding:0}
+.list li{font-size:var(--t-body);line-height:var(--l-body);padding:14px 0;border-top:1px solid var(--fog)}
+.list li:first-child{border-top:0}
+.not li{color:var(--graphite)}
+
+/* ---------- 3·14 청록 띠 ---------- */
+.banded{color:var(--paper)}
+.banded.closing{justify-content:center;padding-bottom:140px}
+.banded .band{position:absolute;inset:0;background:var(--brand);z-index:0}
+.banded>*:not(.band){position:relative;z-index:1}
+.banded .eyebrow{color:var(--paper);opacity:.85}
+.banded .title,.banded .display{color:var(--paper)}
+.banded .lead,.banded .body{color:var(--paper)}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8px}
+.dl .card{border:0;padding:44px 48px;color:var(--navy);display:flex;flex-direction:column;gap:22px}
+.dl .for{font-size:var(--t-small);font-weight:700;color:var(--brand)}
+.dl .card .body{color:var(--navy)}
+.dl .card .btn{align-self:flex-start;margin-top:auto}
+.dl .card .file{align-self:flex-start}
+.banded .note{margin-top:40px;font-size:var(--t-small);line-height:var(--l-small);color:var(--paper);opacity:.92}
+
+/* ---------- 4–6 설치 ---------- */
+.install{display:grid;grid-template-columns:300px 1fr;gap:72px;flex:1;min-height:0}
+.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;position:relative}
+.rail li{position:relative;font-size:var(--t-sub);line-height:1.2;font-weight:700;color:var(--silver);padding:18px 0 18px 32px}
+.rail li.cur{color:var(--ink)}
+.rail .mark{position:absolute;left:0;top:18px;bottom:18px;width:6px;border-radius:3px;background:var(--brand)}
+.rail .rail-note{font-size:var(--t-cap);line-height:var(--l-cap);font-weight:400;color:var(--steel);padding:24px 0 0 32px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:64px 1fr;gap:20px;font-size:var(--t-body);line-height:var(--l-body);padding:16px 0;border-top:1px solid var(--fog)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(st);font-weight:700;color:var(--brand);font-size:var(--t-sub);line-height:1.25}
+.inst-head{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-bottom:28px}
+.inst-head .title{margin:0}
+.after{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.after .well p+p{margin-top:8px}
+
+/* ---------- 7 첫 대화 ---------- */
+.copybox{position:relative;background:var(--cloud);border:1px solid var(--fog);border-radius:var(--r);padding:36px 40px}
+.copybox .say{font-size:40px;line-height:1.4;font-weight:700;color:var(--ink);margin:0;padding-right:180px}
+.cbtn{position:absolute;right:28px;top:28px;font-family:inherit;font-size:var(--t-small);font-weight:700;color:var(--ink);background:var(--paper);
+  border:1px solid var(--ink);border-radius:8px;padding:10px 22px;cursor:pointer}
+.cbtn.done{color:var(--brand);border-color:var(--brand)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:40px}
+.flow .card{padding:32px 36px}
+.flow .n{font-size:var(--t-sub);font-weight:700;color:var(--brand);margin-bottom:10px}
+.flow a{font-weight:700}
+
+/* ---------- 8 두 대목 ---------- */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pair .card{padding:40px 44px}
+.pair .q{font-size:42px;line-height:1.45;font-weight:700;color:var(--ink);margin:16px 0 0}
+.talk{margin-top:40px;display:grid;gap:14px}
+.talk .line{display:grid;grid-template-columns:120px 1fr;gap:24px;font-size:var(--t-body);line-height:var(--l-body)}
+.talk .who{font-weight:700;color:var(--graphite)}
+.talk .me{color:var(--ink);font-weight:700}
+.turn{margin-top:56px;display:flex;align-items:center;gap:28px;justify-content:space-between}
+.tag{display:inline-flex;gap:12px;align-items:center;border:1px solid var(--brand);color:var(--brand);border-radius:var(--r);padding:10px 20px;font-size:var(--t-small);font-weight:700;white-space:nowrap}
+
+/* ---------- 9 다섯 질문 (focus-handoff) ---------- */
+.qs{list-style:none;margin:0;padding:0}
+.qs li{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:baseline;padding:22px 0;border-top:1px solid var(--fog);opacity:.36;transition:opacity 150ms linear}
+.qs li:first-child{border-top:0}
+.qs li.cur,.s-all .qs li{opacity:1}
+.qs .k{font-size:var(--t-sub);font-weight:700;color:var(--ink)}
+.qs li.cur .k{color:var(--brand)}
+.qs .v{font-size:var(--t-body);line-height:var(--l-body);color:var(--navy)}
+.qs .k small{display:block;font-size:var(--t-cap);font-weight:400;color:var(--steel);margin-top:4px}
+
+/* ---------- 10 출처 사다리 (line-draw) ---------- */
+.ladder{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:96px;margin-top:8px}
+.ladder .card{padding:32px 36px;min-height:200px}
+.ladder .n{font-size:var(--t-cap);font-weight:700;color:var(--brand);margin-bottom:8px}
+.ladder .k{font-size:var(--t-sub);font-weight:700;color:var(--ink);margin-bottom:10px}
+.links{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.links path{fill:none;stroke:var(--brand);stroke-width:3}
+.cases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:40px}
+
+/* ---------- 11 메모 ---------- */
+.memo{display:grid;grid-template-columns:260px 1fr;row-gap:0;column-gap:32px}
+.memo>div{padding:18px 0;border-top:1px solid var(--fog);font-size:var(--t-body);line-height:var(--l-body)}
+.memo>div:nth-child(-n+2){border-top:0}
+.memo .mk{font-weight:700;color:var(--graphite)}
+.memo .mv{color:var(--ink)}
+.write{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+
+/* ---------- 12 역할 (탄소) ---------- */
+.dark{background:var(--carbon);color:var(--paper)}
+.dark .eyebrow{color:#8fc6d1}
+.dark .title{color:var(--paper)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.roles .col{border:1px solid #3a3a3a;border-radius:var(--r);padding:36px}
+.roles .k{font-size:var(--t-sub);font-weight:700;margin-bottom:16px;color:var(--paper)}
+.roles ul{list-style:none;margin:0;padding:0}
+.roles li{font-size:var(--t-body);line-height:var(--l-body);padding:10px 0;border-top:1px solid #333;color:#e9e9e9}
+.roles li:first-child{border-top:0}
+.dark .foot{margin-top:auto;font-size:var(--t-body);line-height:var(--l-body);color:#e9e9e9}
+.dark .foot b{color:var(--paper)}
+
+/* ---------- 13 다른 과목 ---------- */
+.other{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.other .card{padding:36px 40px;display:flex;flex-direction:column;gap:20px}
+table.mini{border-collapse:collapse;font-size:var(--t-body);width:100%}
+table.mini th,table.mini td{border-bottom:1px solid var(--fog);padding:10px 16px;text-align:left}
+table.mini th{font-size:var(--t-small);color:var(--graphite)}
+
+/* ---------- 바깥 조작 막대 ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:center;gap:16px;padding:0 20px;
+  background:var(--paper);border-top:1px solid var(--fog);font-size:15px}
+.bar .where{flex:1;min-width:0;color:var(--graphite);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .where b{color:var(--ink)}
+.nbtn{min-width:44px;height:44px;border-radius:8px;border:1px solid var(--ash);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 14px}
+.nbtn:disabled{color:var(--silver);cursor:default}
+.nbtn.get{background:var(--brand);border-color:var(--brand);color:var(--paper)}
+.count{font-variant-numeric:tabular-nums;color:var(--graphite);min-width:64px;text-align:center}
+.rotate{display:none}
+@media (max-width:700px) and (orientation:portrait){
+  .rotate{display:block;position:fixed;left:0;right:0;bottom:calc(var(--bar) + 12px);text-align:center;font-size:14px;color:var(--steel)}
+  .bar .where{display:none}
+}
+@media (max-height:500px){
+  :root{--bar:52px}
+  .bar{gap:10px;padding:0 12px;font-size:13px}
+  .nbtn{height:40px;min-width:40px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* JS가 없거나 인쇄할 때: 모든 장면과 단계를 펼친다 */
+html:not(.js) .viewport{position:static}
+html:not(.js) .stage{position:static;transform:none;width:auto;height:auto;background:none}
+html:not(.js) .scene{position:relative;visibility:visible;min-height:1080px;width:1920px;margin:0 auto 24px}
+html:not(.js) .bar{display:none}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  body{background:#fff}
+  .viewport{position:static}.bar,.rotate{display:none}
+  .stage{position:static;transform:none;width:1920px;height:auto}
+  .scene{position:relative;visibility:visible!important;height:1080px;page-break-after:always;break-after:page}
+  .js [data-step]{visibility:visible!important}
+  .hl>.hl-band{transform:scaleX(1)!important}
+  .qs li{opacity:1!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 소개 페이지 → 발표본: 문서 사이 전환 (지원 브라우저만, 그 밖에는 일반 이동) */
+@view-transition{navigation:auto}
+.vt-claim .scene:first-of-type .claim{view-transition-name:claim}
+.bar{view-transition-name:deck-bar}
+::view-transition-group(claim){animation-duration:700ms;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+::view-transition-old(root){animation:240ms ease-in both vt-out}
+::view-transition-new(root){animation:420ms cubic-bezier(.2,.8,.2,1) 220ms both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.home{color:var(--graphite);text-decoration:none;font-weight:700;white-space:nowrap;padding:10px 4px}
+.home:hover{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="viewport" id="viewport">
+<main class="stage" id="stage" aria-roledescription="발표">
+
+<!-- 1 -->
+<section class="scene" data-title="표지" aria-label="1. 표지">
+  <p class="eyebrow e">CAD 설계 실무 · 학기말 과제</p>
+  <div class="cover">
+    <div class="e">
+      <h1 class="display">AI가 쓴 문장, 근거까지 직접 읽기</h1>
+      <p class="lead" style="margin-top:40px">과제 튜터 스킬을 내 AI에 넣고, 한 문장씩 출처와 나란히 읽는 방법을 안내합니다.</p>
+    </div>
+    <div class="claim e" data-anchor="claim">
+      <p class="label">AI 초안의 한 문장 · 가상 예시</p>
+      <p class="q">“검토 프로그램은 도면 100장의 검토 시간을 절반으로 줄였다.”</p>
+      <p class="foot">이 말의 근거는 어디에 있을까요?</p>
+    </div>
+  </div>
+  <p class="hint e">오른쪽 화살표 키, 스페이스, 아래 ‘다음’ 버튼으로 넘깁니다. 휴대폰은 화면을 옆으로 밀어도 됩니다.</p>
+</section>
+
+<!-- 2 -->
+<section class="scene" data-title="튜터가 필요한 이유" aria-label="2. 튜터가 필요한 이유">
+  <p class="eyebrow e">과제 / 튜터가 필요한 이유</p>
+  <div class="why">
+    <div class="e">
+      <h2 class="title">AI 초안의 결함은 내가 찾아냅니다</h2>
+      <p class="body">이번 과제의 AI 초안에는 사실과 다른 내용이 섞여 있어요. 최소 세 가지 결함을 직접 찾아 분석하는 것이 과제입니다. 튜터는 답을 알려 주지 않고, 내가 찾을 수 있도록 질문합니다.</p>
+    </div>
+    <div class="claim mini" data-anchor="claim">
+      <p class="label">AI 초안의 한 문장 · 가상 예시</p>
+      <p class="q">“검토 프로그램은 도면 100장의 검토 시간을 절반으로 줄였다.”</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="e">
+      <p class="label">튜터가 하는 일</p>
+      <ul class="list">
+        <li>낯선 개념을 쉬운 예로 설명해요.</li>
+        <li>내가 고른 문장과 출처를 나란히 놓아요.</li>
+        <li>한 번에 질문 하나만 하고 내 대답을 기다려요.</li>
+      </ul>
+    </div>
+    <div data-step="1">
+      <p class="label">튜터가 하지 않는 일</p>
+      <ul class="list not">
+        <li>의심할 문장을 골라 주지 않아요.</li>
+        <li>결함 목록이나 제출 문단을 대신 쓰지 않아요.</li>
+        <li>점수나 부정행위 여부를 판정하지 않아요.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="scene banded" data-title="스킬 받기" data-transition="band" aria-label="3. 스킬 받기" id="get">
+  <div class="band" aria-hidden="true"></div>
+  <p class="eyebrow e">준비 1 / 스킬 받기</p>
+  <h2 class="title e">쓰는 AI에 맞는 파일을 받으세요</h2>
+  <div class="dl">
+    <div class="card e">
+      <p class="for">Claude · ChatGPT</p>
+      <span class="file" data-anchor="file-zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M11 4v2m0 2v2m0 2v2" stroke="#006376" stroke-width="2"/></svg>cad-evidence-tutor.zip</span>
+      <p class="body">압축을 풀지 말고 ZIP 그대로 올립니다.</p>
+      <a class="btn btn-brand" href="../downloads/cad-evidence-tutor.zip" download>ZIP 받기</a>
+    </div>
+    <div class="card e">
+      <p class="for">Gemini</p>
+      <span class="file" data-anchor="file-md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M9 13h7M9 16h7M9 10h4" stroke="#006376" stroke-width="1.8"/></svg>SKILL.md</span>
+      <p class="body">SKILL.md 파일 하나만 올립니다.</p>
+      <a class="btn btn-brand" href="../downloads/SKILL.md" download="SKILL.md">SKILL.md 받기</a>
+    </div>
+  </div>
+  <p class="note e">두 파일은 같은 지침입니다. 튜터가 학생에게 질문하고 피드백하는 방법이 적혀 있어요.</p>
+</section>
+
+<!-- 4 Claude -->
+<section class="scene" data-title="Claude에 설치" aria-label="4. Claude에 설치">
+  <p class="eyebrow e">준비 2 / 내 AI에 설치</p>
+  <div class="install">
+    <ul class="rail" aria-label="AI 서비스">
+      <li class="cur"><span class="mark" data-anchor="rail-mark" aria-hidden="true"></span>Claude</li>
+      <li>Gemini</li>
+      <li>ChatGPT</li>
+      <li class="rail-note">쓰는 AI 하나만 따라 하면 됩니다.</li>
+    </ul>
+    <div>
+      <div class="inst-head e">
+        <h2 class="title">Claude에 튜터 넣기</h2>
+        <span class="file" data-anchor="file-zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M11 4v2m0 2v2m0 2v2" stroke="#006376" stroke-width="2"/></svg>cad-evidence-tutor.zip</span>
+      </div>
+      <ol class="steps e">
+        <li><span><span class="ui">Settings</span><span class="sep">›</span><span class="ui">Capabilities</span>에서 <span class="ui">Code execution and file creation</span>을 켭니다. 새 설정 화면에서는 이름이 <span class="ui">Create and edit files</span>예요.</span></li>
+        <li><span><span class="ui">Customize</span><span class="sep">›</span><span class="ui">Skills</span>로 갑니다.</span></li>
+        <li><span><span class="ui">+</span><span class="sep">›</span><span class="ui">Create skill</span><span class="sep">›</span><span class="ui">Upload a skill</span>을 누르고 ZIP을 올립니다.</span></li>
+        <li><span>스킬 목록에서 <strong>cad-evidence-tutor</strong>가 켜져 있는지 확인합니다.</span></li>
+      </ol>
+      <div class="after e">
+        <div class="well"><p class="small"><strong>쓸 때</strong> 새 대화에서 “튜터 스킬로 시작할게요”라고 말하세요. 스킬을 쓰지 않으면 “cad-evidence-tutor 스킬을 사용해 주세요”라고 분명히 말합니다.</p></div>
+        <div class="well"><p class="small"><strong>안 될 때</strong> Skills 메뉴가 안 보이면 1번 설정이 꺼져 있는 경우가 많아요. 무료 요금제에서도 쓸 수 있어요.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Gemini -->
+<section class="scene" data-title="Gemini에 설치" aria-label="5. Gemini에 설치">
+  <p class="eyebrow e">준비 2 / 내 AI에 설치</p>
+  <div class="install">
+    <ul class="rail" aria-label="AI 서비스">
+      <li>Claude</li>
+      <li class="cur"><span class="mark" data-anchor="rail-mark" aria-hidden="true"></span>Gemini</li>
+      <li>ChatGPT</li>
+      <li class="rail-note">쓰는 AI 하나만 따라 하면 됩니다.</li>
+    </ul>
+    <div>
+      <div class="inst-head e">
+        <h2 class="title">Gemini에 튜터 넣기</h2>
+        <span class="file" data-anchor="file-md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M9 13h7M9 16h7M9 10h4" stroke="#006376" stroke-width="1.8"/></svg>SKILL.md</span>
+      </div>
+      <ol class="steps e">
+        <li><span>gemini.google.com 왼쪽 메뉴에서 <span class="ui">Customize</span>를 누릅니다. 안 보이면 <span class="ui">More</span>를 먼저 누르세요.</span></li>
+        <li><span>위쪽 <span class="ui">Skills</span><span class="sep">›</span><span class="ui">Create</span><span class="sep">›</span><span class="ui">Upload</span>를 누릅니다.</span></li>
+        <li><span>SKILL.md를 고르고 <span class="ui">Open</span><span class="sep">›</span><span class="ui">Upload</span>를 누른 뒤, 내용을 확인하고 <span class="ui">Create</span>를 누릅니다.</span></li>
+        <li><span>대화창에 <span class="ui">/</span> 또는 <span class="ui">@</span>를 입력해 <strong>cad-evidence-tutor</strong>를 고릅니다.</span></li>
+      </ol>
+      <div class="after e">
+        <div class="well"><p class="small"><strong>조건</strong> 만 18세 이상이고 Google 계정으로 로그인해야 해요. 업로드는 웹(gemini.google.com)과 Mac 앱에서 합니다.</p></div>
+        <div class="well"><p class="small"><strong>안 될 때</strong> “SKILL.md를 올려 달라”는 오류는 파일 이름이 다르거나 폴더 안에 들어 있을 때 나와요. 받은 파일을 그대로 올리세요.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ChatGPT -->
+<section class="scene" data-title="ChatGPT에 설치" aria-label="6. ChatGPT에 설치">
+  <p class="eyebrow e">준비 2 / 내 AI에 설치</p>
+  <div class="install">
+    <ul class="rail" aria-label="AI 서비스">
+      <li>Claude</li>
+      <li>Gemini</li>
+      <li class="cur"><span class="mark" data-anchor="rail-mark" aria-hidden="true"></span>ChatGPT</li>
+      <li class="rail-note">쓰는 AI 하나만 따라 하면 됩니다.</li>
+    </ul>
+    <div>
+      <div class="inst-head e">
+        <h2 class="title">ChatGPT에 튜터 넣기</h2>
+        <span class="file" data-anchor="file-zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M11 4v2m0 2v2m0 2v2" stroke="#006376" stroke-width="2"/></svg>cad-evidence-tutor.zip</span>
+      </div>
+      <ol class="steps e">
+        <li><span>왼쪽 사이드바에서 <span class="ui">Plugins</span>를 누릅니다.</span></li>
+        <li><span>Plugin Directory의 <span class="ui">Skills</span> 탭<span class="sep">›</span><span class="ui">Add</span><span class="sep">›</span><span class="ui">Upload from your computer</span>를 누릅니다.</span></li>
+        <li><span>ZIP을 올립니다. <span class="ui">Needs Review</span>로 표시되면 검토가 끝날 때까지 기다립니다.</span></li>
+        <li><span>대화창에 <span class="ui">@</span>를 입력해 <strong>cad-evidence-tutor</strong>를 고릅니다.</span></li>
+      </ol>
+      <div class="after e">
+        <div class="well"><p class="small"><strong>계정</strong> OpenAI 공식 안내는 Edu·Business·Enterprise 계정 기준이에요. 학교 계정이 있으면 그 계정으로 로그인하세요.</p></div>
+        <div class="well"><p class="small"><strong>Skills 메뉴가 없으면</strong> 새 대화에 SKILL.md를 첨부하고 “이 지침에 따라 제 과제 튜터가 되어 주세요”로 시작하세요.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 첫 대화 -->
+<section class="scene" data-title="첫 대화" aria-label="7. 첫 대화">
+  <p class="eyebrow e">준비 3 / 첫 대화</p>
+  <h2 class="title e">새 대화에 과제 자료를 붙이고 첫 질문을 보냅니다</h2>
+  <div class="flow e">
+    <div class="card"><p class="n">1</p><p class="small"><a href="https://docs.google.com/document/d/1sUiizhR7FWQIaYF6vw3omo8dbfzNz-CV1rPqVjCizbU/edit?usp=sharing" target="_blank" rel="noopener">과제 문서</a>에서 과제 안내와 비평할 AI 초안을 복사해 붙여 넣어요.</p></div>
+    <div class="card"><p class="n">2</p><p class="small">길면 과제 안내와 오늘 읽을 초안 한 문단부터 넣어요. <a href="https://docs.google.com/document/d/1Qk0bfPDhD8IVRZAZbR55_TQmU5KhbrMtlJOG5GaBYqo/edit?usp=sharing" target="_blank" rel="noopener">참고 보고서</a>는 필요할 때 추가해요.</p></div>
+    <div class="card"><p class="n">3</p><p class="small">아래 첫 질문을 보내요. 튜터가 질문 하나를 하면 이해한 만큼 대답하세요.</p></div>
+  </div>
+  <div class="copybox e">
+    <p class="say" id="say1">튜터 스킬로 시작할게요. 실제 과제에서 시작해요. 저는 BIM이 뭔지부터 잘 모르겠어요.</p>
+    <button class="cbtn" type="button" data-copy="say1">복사</button>
+  </div>
+  <p class="small e" style="margin-top:28px">이미 읽다가 막힌 곳이 있다면 “제가 고른 문장과 출처의 표를 붙일게요. 이 표가 무엇을 측정했는지 같이 읽어 주세요.”처럼 시작해도 됩니다.</p>
+</section>
+
+<!-- 8 가상 연습 -->
+<section class="scene" data-title="두 대목 나란히 읽기" aria-label="8. 두 대목 나란히 읽기">
+  <p class="eyebrow e">가상 연습 / 두 대목 나란히 읽기</p>
+  <h2 class="title e">도면 검토 시간은 정말 절반이 됐을까?</h2>
+  <div class="pair e">
+    <div class="card">
+      <p class="label">AI가 쓴 주장 · 가상</p>
+      <p class="q">“검토 프로그램은 도면 100장의 검토 시간을 <mark class="hl" data-step="1" data-off="2" data-enter="sweep"><span class="hl-band" aria-hidden="true"></span><span class="hl-text">절반으로</span></mark> 줄였다.”</p>
+    </div>
+    <div class="card">
+      <p class="label">실습 기록 · 가상</p>
+      <p class="q">“도면 100장을 열어 <mark class="hl" data-step="2" data-enter="sweep"><span class="hl-band" aria-hidden="true"></span><span class="hl-text">중복된 도면 번호 8개</span></mark>를 표시했다.”</p>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="line" data-step="3"><span class="who">튜터</span><span>기록에서 ‘8개’라고 센 것은 무엇인가요?</span></div>
+    <div class="line" data-step="3"><span class="who">학생</span><span class="me">중복된 도면 번호예요. 검토에 걸린 시간은 적혀 있지 않아요.</span></div>
+  </div>
+  <div class="turn" data-step="4">
+    <p class="body"><strong>내 차례</strong> 시간이 줄었는지 확인하려면 어떤 기록이 더 필요할까요? 지금 자료로는 어디까지 말할 수 있을까요?</p>
+    <span class="tag" data-anchor="q-measure">이번에 쓴 질문 · 측정값</span>
+  </div>
+</section>
+
+<!-- 9 다섯 질문 -->
+<section class="scene" data-title="다섯 가지 질문" aria-label="9. 주장과 출처를 비교하는 다섯 질문">
+  <p class="eyebrow e">읽는 방법 / 다섯 가지 질문</p>
+  <h2 class="title e">주장과 출처를 비교하는 다섯 질문</h2>
+  <ol class="qs e">
+    <li data-focus="1"><span class="k">대상</span><span class="v">누구·무엇을 조사했나요? 초안이 말한 범위와 같나요?</span></li>
+    <li data-focus="2"><span class="k">조건</span><span class="v">어떤 환경과 설정에서 나온 결과인가요?</span></li>
+    <li data-focus="0"><span class="k"><span data-anchor="q-measure">측정값</span><small>방금 연습한 질문</small></span><span class="v">무엇을 어떤 단위로 세거나 쟀나요?</span></li>
+    <li data-focus="3"><span class="k">동사</span><span class="v">원문도 초안만큼 강하게 단정했나요? ‘줄였다’와 ‘줄일 수 있다’는 달라요.</span></li>
+    <li data-focus="4"><span class="k">전망과 실측</span><span class="v">실제로 해 본 결과인가요, 앞으로의 기대인가요?</span></li>
+  </ol>
+  <p class="small" data-step="5" style="margin-top:24px">한 번에 한 가지만 비교하세요. 모두 맞으면 원래 주장을 그대로 남겨도 됩니다. 튜터의 설명에도 같은 질문을 던져 보세요.</p>
+  <span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span>
+</section>
+
+<!-- 10 출처 -->
+<section class="scene" data-title="출처가 실제로 있는지 확인" aria-label="10. 출처가 실제로 있는지 확인">
+  <p class="eyebrow e">실제 과제 / 출처 확인</p>
+  <h2 class="title e">인용된 자료가 실제로 있는지부터 확인합니다</h2>
+  <div class="ladder e" id="ladder">
+    <div class="card"><p class="n">1</p><p class="k">DOI</p><p class="small">doi.org에 DOI를 넣어 원문 페이지로 가요.</p></div>
+    <div class="card" data-step="1" data-enter="rise"><p class="n">2</p><p class="k">출판사·학술지</p><p class="small">해당 권호와 쪽에 그 논문이 실렸는지 봐요.</p></div>
+    <div class="card" data-step="1" data-enter="rise"><p class="n">3</p><p class="k">학술 검색</p><p class="small">Google Scholar · RISS · KCI에서 제목과 저자로 찾아요.</p></div>
+    <svg class="links" data-step="1" data-enter="draw" aria-hidden="true"><path d="M0 0"/><path d="M0 0"/></svg>
+  </div>
+  <div class="cases" data-step="2">
+    <div class="well"><p class="label">찾았을 때</p><p class="small" style="margin-top:8px">제목·저자·연도·권호가 초안의 표기와 같은지 하나씩 맞춰 봐요.</p></div>
+    <div class="well"><p class="label">원문을 열 수 없을 때</p><p class="small" style="margin-top:8px">읽을 수 있는 초록이나 표 한 대목을 튜터에게 붙여요. 표는 제목과 단위까지.</p></div>
+    <div class="well"><p class="label">찾지 못했을 때</p><p class="small" style="margin-top:8px">찾아본 경로와 결과를 적고 ‘원문 미확인’으로 남겨요. 못 찾았다는 것만으로 가짜라고 단정하지 않아요.</p></div>
+  </div>
+</section>
+
+<!-- 11 글쓰기 -->
+<section class="scene" data-title="내 말로 보고서 시작하기" aria-label="11. 내 말로 보고서 시작하기">
+  <p class="eyebrow e">글쓰기 / 같은 대화에서</p>
+  <h2 class="title e">내가 한 말로 보고서를 시작합니다</h2>
+  <div class="copybox e" style="margin-bottom:32px">
+    <p class="say" id="say2">내 말로 보고서 시작하기. 내가 직접 한 말과 그때 확인한 출처를 사례별로 모아 주세요.</p>
+    <button class="cbtn" type="button" data-copy="say2">복사</button>
+  </div>
+  <div class="card e" style="padding:24px 40px">
+    <p class="cap" style="margin:8px 0 4px">튜터가 모아 주는 메모 한 건 · 가상 실습 예시</p>
+    <div class="memo">
+      <div class="mk">내가 한 말</div><div class="mv">“<mark class="hl" data-step="1" data-enter="sweep"><span class="hl-band" aria-hidden="true"></span><span class="hl-text">중복된 도면 번호예요.</span></mark>”</div>
+      <div class="mk">살펴본 주장</div><div class="mv">“검토 시간을 절반으로 줄였다.”</div>
+      <div class="mk">다시 볼 출처</div><div class="mv">학생이 붙인 실습 기록 한 줄. 시간 측정값은 미확인.</div>
+    </div>
+  </div>
+  <div class="write">
+    <div class="well" data-step="1"><p class="small"><strong>먼저 확인</strong> ‘내가 한 말’이 내가 보낸 메시지와 글자 그대로 같은지 보세요. 다르면 고쳐 달라고 하세요.</p></div>
+    <div class="well" data-step="2"><p class="small"><strong>그다음</strong> 사례 하나를 골라, 이 대화를 못 본 친구에게 설명하듯 두세 문장으로 써요. 튜터는 근거를 따라가기 어려운 곳 한 군데만 짚어 줘요.</p></div>
+  </div>
+</section>
+
+<!-- 12 역할 -->
+<section class="scene dark" data-title="도움받은 곳과 내가 판단한 곳" aria-label="12. 도움받은 곳과 내가 판단한 곳">
+  <p class="eyebrow e">제출 전 / 역할 나누기</p>
+  <h2 class="title e">도움을 받은 곳과 내가 판단한 곳</h2>
+  <div class="roles">
+    <div class="col e"><p class="k">튜터에게 요청</p><ul><li>낯선 개념 설명</li><li>초안 문장과 출처를 나란히 놓기</li><li>내 발언과 확인한 자료 정리</li><li>내 문단에서 근거가 약한 곳 한 군데</li></ul></div>
+    <div class="col e"><p class="k">내가 직접</p><ul><li>결함 세 가지 이상과 그 이유</li><li>근거에 맞는 개선 방안</li><li>보고서 목차와 핵심 내용</li></ul></div>
+    <div class="col e"><p class="k">사용 기록</p><ul><li>AI 검색에 쓴 실제 프롬프트는 참고자료에</li><li>내 글을 AI로 교정했다면 보고서 말미에</li></ul></div>
+  </div>
+  <p class="foot e">튜터가 답이나 문단을 대신 쓰기 시작하면 <b>“지침대로 질문해 주세요”</b>라고 말하세요.</p>
+</section>
+
+<!-- 13 다른 과목 -->
+<section class="scene" data-title="다른 과목에서도" aria-label="13. 다른 과목에서도">
+  <p class="eyebrow e">다른 과목에서도 / 같은 질문, 다른 자료</p>
+  <h2 class="title e">스킬은 그대로 두고 자료만 바꿔 연습합니다</h2>
+  <div class="other">
+    <div class="card e">
+      <p class="label">회로 실험 · 가상 자료 · <span style="color:var(--brand)">조건</span></p>
+      <table class="mini"><thead><tr><th>같은 저항기</th><th>전압</th><th>전류</th></tr></thead><tbody><tr><td>측정 1</td><td>3 V</td><td>15 mA</td></tr><tr><td>측정 2</td><td>6 V</td><td>30 mA</td></tr></tbody></table>
+      <p class="body">이 표로 <strong>모든 회로에서</strong> 전압이 두 배면 전류도 두 배라고 말할 수 있을까요?</p>
+    </div>
+    <div class="card e">
+      <p class="label">통계 · 가상 자료 · <span style="color:var(--brand)">대상</span></p>
+      <p class="body">설문 기록: 우리 반 응답자 20명 중 12명이 실습실 연장 개방에 찬성했다.</p>
+      <p class="body">검토할 문장: “<strong>전교생 대부분이</strong> 실습실 연장 개방에 찬성한다.”</p>
+    </div>
+  </div>
+  <div class="copybox e" style="margin-top:32px;padding:28px 40px">
+    <p class="say" id="say3" style="font-size:32px">통계 수업 복습이에요. 두 문장에서 누가 조사됐는지 한 대목씩 비교해 주세요.</p>
+    <button class="cbtn" type="button" data-copy="say3">복사</button>
+  </div>
+</section>
+
+<!-- 14 마무리 -->
+<section class="scene banded closing" data-title="마무리" data-transition="band" aria-label="14. 마무리">
+  <div class="band" aria-hidden="true"></div>
+  <p class="eyebrow e">학기말 과제</p>
+  <h2 class="display e" style="margin-bottom:28px">한 문장, 한 근거, 내 판단</h2>
+  <p class="lead e">튜터는 질문하고, 결론과 글은 내가 씁니다.</p>
+  <div class="e" style="display:flex;gap:24px;margin-top:64px;flex-wrap:wrap">
+    <a class="btn btn-white" href="../downloads/cad-evidence-tutor.zip" download>ZIP 받기 · Claude · ChatGPT</a>
+    <a class="btn btn-white" href="../downloads/SKILL.md" download="SKILL.md">SKILL.md 받기 · Gemini</a>
+  </div>
+  <div class="e" style="display:flex;gap:24px;margin-top:24px;flex-wrap:wrap">
+    <a class="btn btn-ghost" href="https://docs.google.com/document/d/1sUiizhR7FWQIaYF6vw3omo8dbfzNz-CV1rPqVjCizbU/edit?usp=sharing" target="_blank" rel="noopener">과제 문서 열기</a>
+    <a class="btn btn-ghost" href="https://docs.google.com/document/d/1Qk0bfPDhD8IVRZAZbR55_TQmU5KhbrMtlJOG5GaBYqo/edit?usp=sharing" target="_blank" rel="noopener">참고 보고서 열기</a>
+  </div>
+</section>
+
+</main>
+</div>
+<p class="rotate">휴대폰을 가로로 돌리면 더 크게 볼 수 있어요.</p>
+<nav class="bar" aria-label="발표 조작">
+  <a class="home" href="../">← 소개</a>
+  <span class="where" id="where"></span>
+  <button class="nbtn get" type="button" id="getBtn">스킬 받기</button>
+  <button class="nbtn" type="button" id="prev" aria-label="이전">←</button>
+  <span class="count" id="count" aria-hidden="true"></span>
+  <button class="nbtn" type="button" id="next" aria-label="다음">→</button>
+</nav>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script src="../assets/transition-runtime.js"></script>
+<script>
+(() => {
+  'use strict';
+  const stage = document.getElementById('stage');
+  const scenes = [...stage.querySelectorAll('.scene')];
+  const $ = id => document.getElementById(id);
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => mq.matches;
+  const director = (window.GestaltTransitions || { createDirector: () => ({ run: async ({ cleanup }) => cleanup && cleanup(), cancel() {} }) })
+    .createDirector({ reduced });
+  let idx = 0, step = 0, scale = 1;
+
+  /* ---- 무대 배율: 1920×1080 전체를 한 배율로 맞춘다 ---- */
+  function fit() {
+    const vp = $('viewport').getBoundingClientRect();
+    scale = Math.min(vp.width / 1920, vp.height / 1080);
+    stage.style.setProperty('--s', scale);
+    drawLinks();
+  }
+
+  /* ---- 단계 상태: 호스트가 먼저 커밋하고 애니메이션은 시각 보강만 ---- */
+  const maxStep = s => Math.max(0, ...[...s.querySelectorAll('[data-step]')].map(e => +e.dataset.step));
+  function applyStep(s, st) {
+    s.querySelectorAll('[data-step]').forEach(e => {
+      e.classList.toggle('on', +e.dataset.step <= st);
+      if (e.dataset.off) e.classList.toggle('off', st >= +e.dataset.off);
+    });
+    const qs = s.querySelectorAll('[data-focus]');
+    if (qs.length) {
+      const all = st >= maxStep(s);
+      s.classList.toggle('s-all', all);
+      qs.forEach(q => q.classList.toggle('cur', !all && +q.dataset.focus === st));
+    }
+  }
+  function setScene(i) {
+    // 문서 사이 전환의 공유 대상은 1번 장면에 있을 때만 이름을 갖는다
+    document.documentElement.classList.toggle('vt-claim', i === 0);
+    scenes.forEach((s, k) => {
+      const cur = k === i;
+      s.classList.toggle('current', cur);
+      s.toggleAttribute('inert', !cur);
+      s.setAttribute('aria-hidden', String(!cur));
+    });
+  }
+  function ui() {
+    const s = scenes[idx];
+    $('count').textContent = `${idx + 1} / ${scenes.length}`;
+    $('where').innerHTML = `<b>${s.dataset.title}</b>`;
+    $('prev').disabled = idx === 0 && step === 0;
+    $('next').disabled = idx === scenes.length - 1 && step >= maxStep(s);
+    $('live').textContent = `${idx + 1}번째 장면, ${s.dataset.title}`;
+    if (location.hash !== '#' + (idx + 1)) history.replaceState(null, '', '#' + (idx + 1));
+  }
+
+  /* ---- 연출 재료 ---- */
+  const rectOf = el => el.getBoundingClientRect();
+  function anchors(s) {
+    const m = new Map();
+    s.querySelectorAll('[data-anchor]').forEach(a => {
+      if (a.closest('[data-step]:not(.on)')) return;
+      m.set(a.dataset.anchor, a);
+    });
+    return m;
+  }
+  function riseJob(el, i, dir, base = 0) {
+    return { element: el, frames: [{ opacity: 0, transform: `translate(${dir * 28}px, 18px)` }, { opacity: 1, transform: 'none' }],
+      options: { duration: 460, delay: base + i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' } };
+  }
+  function revealJobs(s, st, delay = 0) {
+    const jobs = [];
+    s.querySelectorAll(`[data-step="${st}"]`).forEach((el, i) => {
+      const kind = el.dataset.enter || 'rise';
+      if (kind === 'sweep') {
+        const band = el.querySelector('.hl-band');
+        jobs.push({ element: band, frames: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          options: { duration: 900, delay: delay + 250, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'backwards' } });
+      } else if (kind === 'draw') {
+        el.querySelectorAll('path').forEach((p, k) => {
+          const L = p.getTotalLength() || 1;
+          p.style.strokeDasharray = L;
+          jobs.push({ element: p, frames: [{ strokeDashoffset: L }, { strokeDashoffset: 0 }],
+            options: { duration: 620, delay: delay + 120 + k * 260, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' } });
+        });
+      } else if (kind !== 'focus') {
+        jobs.push(riseJob(el, i, 0, delay));
+      }
+    });
+    return jobs;
+  }
+
+  /* ---- 장면 이동 ---- */
+  function go(to, st, dir) {
+    if (to < 0 || to >= scenes.length) return;
+    const from = scenes[idx], next = scenes[to];
+    const before = new Map([...anchors(from)].map(([k, el]) => [k, rectOf(el)]));
+    // 1) 최종 상태를 먼저 커밋한다
+    director.cancel();
+    idx = to; step = st;
+    applyStep(next, st);
+    setScene(to);
+    from.classList.add('leaving');
+    ui();
+    // 2) 시각 보강
+    const jobs = [], hidden = [];
+    const after = anchors(next);
+    const shared = [...after.keys()].filter(k => before.has(k));
+    shared.forEach(k => {
+      const el = after.get(k), a = before.get(k), b = rectOf(el);
+      const dx = (a.left - b.left) / scale, dy = (a.top - b.top) / scale;
+      // 글자 비율을 지키도록 균등 배율만 쓴다 (내용 길이가 달라도 글자가 찌그러지지 않게)
+      const z = Math.min(a.width / b.width, a.height / b.height) || 1;
+      el.style.transformOrigin = '0 0';
+      jobs.push({ element: el, frames: [{ transform: `translate(${dx}px, ${dy}px) scale(${z})` }, { transform: 'none' }],
+        options: { duration: 640, easing: 'cubic-bezier(.65,0,.35,1)' } });
+      const old = from.querySelector(`[data-anchor="${k}"]`);
+      if (old) { old.style.visibility = 'hidden'; hidden.push(old); }
+    });
+    jobs.push({ element: from, frames: [{ opacity: 1 }, { opacity: 0 }], options: { duration: 240, easing: 'linear', fill: 'forwards' } });
+    let base = 120;
+    if (next.dataset.transition === 'band' && dir > 0) {
+      jobs.push({ element: next.querySelector('.band'), frames: [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+        options: { duration: 620, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' } });
+      base = 420;
+    }
+    const sharedEls = new Set(shared.map(k => after.get(k)));
+    [...next.querySelectorAll('.e')].filter(e => ![...sharedEls].some(a => e === a || e.contains(a)))
+      .forEach((el, i) => jobs.push(riseJob(el, i, dir, base)));
+    if (st > 0 && dir > 0) jobs.push(...revealJobs(next, st, base));
+    director.run({ jobs, cleanup: () => {
+      from.classList.remove('leaving');
+      hidden.forEach(h => h.style.visibility = '');
+      sharedEls.forEach(el => el.style.transformOrigin = '');
+    } });
+    if (next.querySelector('#ladder')) requestAnimationFrame(drawLinks);
+  }
+  function nextStep() {
+    const s = scenes[idx];
+    if (step < maxStep(s)) {
+      step += 1; applyStep(s, step); ui();
+      director.run({ jobs: revealJobs(s, step) });
+    } else if (idx < scenes.length - 1) go(idx + 1, 0, 1);
+  }
+  function prevStep() {
+    const s = scenes[idx];
+    if (step > 0) { director.cancel(); step -= 1; applyStep(s, step); ui(); }
+    else if (idx > 0) go(idx - 1, maxStep(scenes[idx - 1]), -1);
+  }
+
+  /* ---- 출처 사다리의 연결선: 카드 사이를 잇는다 ---- */
+  function drawLinks() {
+    const lad = $('ladder'); if (!lad) return;
+    const cards = lad.querySelectorAll('.card'), paths = lad.querySelectorAll('.links path');
+    const box = lad.getBoundingClientRect();
+    if (!box.width) return;
+    paths.forEach((p, i) => {
+      const a = cards[i].getBoundingClientRect(), b = cards[i + 1].getBoundingClientRect();
+      const y = (a.top + a.height / 2 - box.top) / scale;
+      const x1 = (a.right - box.left) / scale + 12, x2 = (b.left - box.left) / scale - 12;
+      p.setAttribute('d', `M${x1} ${y} L${x2 - 14} ${y} M${x2 - 26} ${y - 12} L${x2 - 12} ${y} L${x2 - 26} ${y + 12}`);
+    });
+  }
+
+  /* ---- 조작 ---- */
+  $('next').addEventListener('click', nextStep);
+  $('prev').addEventListener('click', prevStep);
+  $('getBtn').addEventListener('click', () => { const t = scenes.indexOf($('get')); if (t !== idx) go(t, 0, t > idx ? 1 : -1); });
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target;
+    const interactive = t.closest && t.closest('a,button,input,textarea,select,[contenteditable]');
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !interactive)) { e.preventDefault(); nextStep(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prevStep(); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0, 0, -1); }
+    else if (e.key === 'End') { e.preventDefault(); const l = scenes.length - 1; go(l, maxStep(scenes[l]), 1); }
+  });
+  let sx = null, sy = 0;
+  $('viewport').addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; sx = e.clientX; sy = e.clientY; });
+  $('viewport').addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? nextStep : prevStep)();
+  });
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const text = $(b.dataset.copy).textContent.trim();
+    try { await navigator.clipboard.writeText(text); }
+    catch { const r = document.createRange(); r.selectNodeContents($(b.dataset.copy)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    b.textContent = '복사됨'; b.classList.add('done');
+    setTimeout(() => { b.textContent = '복사'; b.classList.remove('done'); }, 1600);
+  }));
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10) - 1; if (n >= 0 && n < scenes.length && n !== idx) go(n, 0, n > idx ? 1 : -1); });
+
+  /* ---- 시작 ---- */
+  const start = Math.min(scenes.length - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  idx = start; step = 0;
+  scenes.forEach(s => applyStep(s, 0));
+  setScene(idx); ui(); fit();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+})();
+</script>
+</body>
+</html>

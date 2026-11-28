@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI와 함께 읽고, 판단은 내가 합니다 · CAD 과제 튜터</title>
+<meta name="description" content="AI를 금지하지도, 대신 쓰게 하지도 않습니다. AI가 쓴 문장과 근거를 나란히 읽고 판단은 내가 하도록 돕는 CAD 설계 실무 과제 튜터 스킬의 취지와 설치 안내입니다.">
+<link rel="canonical" href="https://mirinaeman.com/pages/cad-evidence-tutor/">
+<meta name="theme-color" content="#006376">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI와 함께 읽고, 판단은 내가 합니다 · CAD 과제 튜터">
+<meta property="og:description" content="AI를 금지하지도, 대신 쓰게 하지도 않습니다. AI가 쓴 문장과 근거를 나란히 읽고 판단은 내가 하도록 돕는 CAD 설계 실무 과제 튜터 스킬의 취지와 설치 안내입니다.">
+<meta property="og:url" content="https://mirinaeman.com/pages/cad-evidence-tutor/">
+<meta property="og:image" content="https://mirinaeman.com/pages/cad-evidence-tutor/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI와 함께 읽고, 판단은 내가 합니다 — CAD 과제 튜터 소개 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI와 함께 읽고, 판단은 내가 합니다 · CAD 과제 튜터">
+<meta name="twitter:description" content="AI를 금지하지도, 대신 쓰게 하지도 않습니다. AI가 쓴 문장과 근거를 나란히 읽고 판단은 내가 하도록 돕는 CAD 설계 실무 과제 튜터 스킬의 취지와 설치 안내입니다.">
+<meta name="twitter:image" content="https://mirinaeman.com/pages/cad-evidence-tutor/og.jpg">
+<meta name="twitter:image:alt" content="AI와 함께 읽고, 판단은 내가 합니다 — CAD 과제 튜터 소개 화면">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/Pretendard-Regular.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/Pretendard-Bold.subset.woff2") format("woff2")}
+
+/* 원본: Grammarly DESIGN.md 구조·크기. 강조색은 사용자 지정 동서울대학교 교색(C93 M50 Y54 K37, 홈페이지 견본 #006376). 글꼴은 Pretendard. */
+:root{
+  --brand:#006376; --brand-hover:#004b59; --brand-tint:rgba(0,99,118,.22);
+  --navy:#1f243c; --ink:#0e101a; --graphite:#545454; --steel:#707070;
+  --silver:#b7b7b7; --ash:#d9d9d9; --fog:#ebebeb; --cloud:#f5f5f5; --paper:#ffffff;
+  --r:8px; --max:1200px; --gap:80px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:"Pretendard",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:normal;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{color:var(--ink);font-weight:700;margin:0;text-wrap:balance}
+.display{font-size:52px;line-height:1.09;letter-spacing:-0.52px}
+.h2{font-size:36px;line-height:1.12;letter-spacing:-0.36px}
+.h3{font-size:22px;line-height:1.2}
+.lead{font-size:18px;line-height:1.5;color:var(--navy);margin:0}
+.eyebrow{font-size:14px;font-weight:700;color:var(--brand);margin:0 0 16px}
+.muted{color:var(--graphite)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:var(--r);padding:12px 24px;font-size:16px;font-weight:700;
+  text-decoration:none;border:1px solid transparent;line-height:1.4;cursor:pointer;font-family:inherit}
+.btn-brand{background:var(--brand);color:var(--paper)}
+.btn-brand:hover{background:var(--brand-hover)}
+.btn-line{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.btn-white{background:var(--paper);color:var(--brand)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.card{background:var(--paper);border:1px solid var(--fog);border-radius:var(--r);padding:32px}
+
+/* 머리 */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--fog)}
+header .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.mark{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px;white-space:nowrap}
+.mark span{color:var(--brand)}
+nav.top{display:flex;gap:24px;margin-left:auto;align-items:center}
+nav.top a{color:var(--navy);text-decoration:none;font-size:15px}
+nav.top a:hover{color:var(--brand)}
+nav.top .btn{padding:8px 16px;font-size:14px;color:var(--paper)}
+
+/* 첫 화면 */
+.hero{padding:96px 0 var(--gap)}
+.hero .wrap{display:grid;grid-template-columns:1fr 480px;column-gap:64px;row-gap:40px;align-items:start}
+.hero-title{grid-column:1 / -1}
+.hero .lead{max-width:600px}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.claim{border:1px solid var(--ash);border-radius:var(--r);padding:28px 32px;background:var(--paper);view-transition-name:claim}
+.claim .lab{font-size:14px;font-weight:700;color:var(--steel);margin-bottom:12px}
+.claim .q{font-size:26px;line-height:1.4;font-weight:700;color:var(--ink)}
+.claim .foot{margin-top:16px;font-size:15px;font-weight:700;color:var(--brand)}
+.hl{position:relative;white-space:nowrap}
+.hl>.band{position:absolute;left:-4px;right:-4px;bottom:.06em;height:.5em;background:var(--brand-tint);border-radius:3px;transform-origin:0 50%;transform:scaleX(1)}
+.hl>.t{position:relative}
+.js .hl:not(.on)>.band{transform:scaleX(0)}
+.hl.on>.band{transition:transform 900ms cubic-bezier(.45,0,.2,1) 500ms}
+
+/* 구역 */
+section.block{padding:var(--gap) 0;border-top:1px solid var(--fog)}
+section.cloud{background:var(--cloud)}
+.head{max-width:760px;margin-bottom:40px}
+.head .lead{margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.n{font-size:20px;font-weight:700;color:var(--brand);margin-bottom:8px}
+.card .h3{margin-bottom:10px}
+.ways .card{display:flex;flex-direction:column;gap:12px}
+.ways .tag{font-size:14px;font-weight:700;color:var(--steel)}
+.ways .us{border-color:var(--ink)}
+.ways .us .tag{color:var(--brand)}
+.note{margin-top:32px;font-size:16px;color:var(--graphite)}
+
+/* 다섯 질문 */
+.qs{list-style:none;margin:0;padding:0;border-top:1px solid var(--fog)}
+.qs li{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:20px 0;border-bottom:1px solid var(--fog);transition:opacity 150ms linear}
+.qs .k{font-size:20px;font-weight:700;color:var(--ink)}
+.qs .v{font-size:18px;color:var(--navy)}
+.js .qs.run li{opacity:.36}
+.js .qs.run li.cur{opacity:1}
+.js .qs.run li.cur .k{color:var(--brand)}
+
+/* 받기 */
+.get .card{display:flex;flex-direction:column;gap:14px}
+.file{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;border:1px solid var(--ash);border-radius:var(--r);padding:8px 14px;font-weight:700;color:var(--ink);font-size:15px;white-space:nowrap}
+.file svg{width:20px;height:20px}
+.get .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:auto;padding-top:8px}
+.get .how{font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+section[id]{scroll-margin-top:72px}  /* 고정 머리(64px)가 구역 제목을 가리지 않게 */
+.ui{font-weight:700;color:var(--ink);background:var(--cloud);border:1px solid var(--ash);border-radius:6px;padding:0 6px;white-space:nowrap}
+
+/* 마지막 띠 */
+.band-end{background:var(--brand);color:var(--paper);padding:var(--gap) 0}
+.band-end .h2{color:var(--paper)}
+.band-end .lead{color:var(--paper);margin-top:16px;max-width:720px}
+.band-end .small{margin-top:20px;font-size:14px;opacity:.9}
+footer{padding:32px 0;font-size:14px;color:var(--graphite)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+/* 등장: 한 번만, 의미 단위로 */
+.js .rise{opacity:0;transform:translateY(16px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity 460ms cubic-bezier(.2,.8,.2,1),transform 460ms cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  nav.top a:not(.btn){display:none}
+}
+@media (max-width:640px){
+  :root{--gap:56px}
+  .wrap{padding:0 20px}
+  .hero{padding-top:48px}
+  .display{font-size:36px;letter-spacing:-0.36px}
+  .h2{font-size:28px;letter-spacing:-0.28px}
+  .grid4{grid-template-columns:1fr}
+  .qs li{grid-template-columns:1fr;gap:4px}
+  .claim .q{font-size:22px}
+  .card{padding:24px}
+}
+
+/* 소개 → 발표본 전환 */
+@view-transition{navigation:auto}
+::view-transition-group(claim){animation-duration:700ms;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+/* 실측(2026-11-28): 새 화면이 120ms에 들어오면 두 제목이 겹쳐 보였다 → 옛 화면이 거의 사라진 뒤 들어온다 */
+::view-transition-old(root){animation:240ms ease-in both vt-out}
+::view-transition-new(root){animation:420ms cubic-bezier(.2,.8,.2,1) 220ms both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  html{scroll-behavior:auto}
+  .js .rise{opacity:1;transform:none}
+  .hl>.band,.hl.on>.band{transition:none;transform:scaleX(1)}
+  .js .qs.run li{opacity:1}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">CAD 과제 <span>튜터</span></a>
+    <nav class="top" aria-label="쪽 안 이동">
+      <a href="#why">취지</a>
+      <a href="#promise">튜터의 약속</a>
+      <a href="#questions">다섯 질문</a>
+      <a href="#get">스킬 받기</a>
+      <a class="btn btn-brand" href="slides/#1">안내 슬라이드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-title">
+        <p class="eyebrow">CAD 설계 실무 · 학기말 과제 튜터 스킬</p>
+        <h1 class="display">AI와 함께 읽고, 판단은 내가 합니다</h1>
+      </div>
+      <div>
+        <p class="lead">AI가 보고서를 대신 써 줄 수 있는 지금, 과제는 무엇을 길러야 할까요? 이 튜터는 답을 주는 대신 질문합니다. AI가 쓴 문장과 그 근거를 나란히 놓고, 어디까지 믿을지 스스로 정하는 힘을 기르도록 돕습니다.</p>
+        <div class="cta">
+          <a class="btn btn-brand" href="slides/#1">안내 슬라이드로 시작 →</a>
+          <a class="btn btn-line" href="#get">스킬 바로 받기</a>
+        </div>
+      </div>
+      <div class="claim" aria-label="AI 초안 문장 예시">
+        <p class="lab">AI 초안의 한 문장 · 가상 예시</p>
+        <p class="q">“검토 프로그램은 도면 100장의 검토 시간을 <span class="hl" id="heroHl"><span class="band" aria-hidden="true"></span><span class="t">절반으로</span></span> 줄였다.”</p>
+        <p class="foot">이 말의 근거는 어디에 있을까요?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="head rise">
+        <p class="eyebrow">이 과제는 이렇게 생겼어요</p>
+        <h2 class="h2">AI가 쓴 보고서에서 틀린 곳을 찾아 바로잡습니다</h2>
+      </div>
+      <div class="grid3">
+        <div class="card rise"><p class="n">1</p><h3 class="h3">일부러 틀린 초안</h3><p class="muted">AI로 작성한 보고서 초안에 사실과 다른 내용을 일부러 넣었습니다. 그럴듯한 문장일수록 근거를 확인해야 합니다.</p></div>
+        <div class="card rise" style="--d:80ms"><p class="n">2</p><h3 class="h3">근거와 대조</h3><p class="muted">결함을 최소 세 가지 직접 찾아, 무엇이 왜 틀렸는지 출처와 함께 설명합니다.</p></div>
+        <div class="card rise" style="--d:160ms"><p class="n">3</p><h3 class="h3">내 말로 다시 쓰기</h3><p class="muted">사례와 논문으로 보강한 개선 방안, 고친 보고서의 목차와 핵심 내용을 직접 씁니다.</p></div>
+      </div>
+      <p class="note rise">혼자 찾기 너무 어렵다는 이야기가 많았습니다. 그래서 답을 알려 주는 대신 함께 읽어 주는 튜터를 만들었습니다.</p>
+    </div>
+  </section>
+
+  <section class="block cloud">
+    <div class="wrap">
+      <div class="head rise">
+        <p class="eyebrow">왜 튜터인가</p>
+        <h2 class="h2">AI를 막지도, 대신 쓰게 두지도 않습니다</h2>
+        <p class="lead">AI 치팅으로 혼란스러운 지금, 금지와 대필 사이에 세 번째 길이 있습니다. AI가 묻고, 내가 판단하는 방식입니다.</p>
+      </div>
+      <div class="grid3 ways">
+        <div class="card rise"><p class="tag">금지</p><h3 class="h3">AI를 못 쓰게 하면</h3><p class="muted">앞으로 일하며 매일 만날 AI를 다루는 법을 배울 기회도 함께 사라집니다.</p></div>
+        <div class="card rise" style="--d:80ms"><p class="tag">대신 쓰기</p><h3 class="h3">AI가 답을 쓰면</h3><p class="muted">제출물은 남지만, 무엇을 믿을지 판단하는 힘은 내게 남지 않습니다.</p></div>
+        <div class="card us rise" style="--d:160ms"><p class="tag">함께 읽기 · 이 튜터</p><h3 class="h3">AI가 묻고 내가 판단하면</h3><p class="muted">한 문장씩 근거를 확인하는 방법이 몸에 남아, 다음 문장에서는 혼자 할 수 있게 됩니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="promise">
+    <div class="wrap">
+      <div class="head rise">
+        <p class="eyebrow">튜터의 약속</p>
+        <h2 class="h2">튜터는 네 가지를 지킵니다</h2>
+      </div>
+      <div class="grid4">
+        <div class="card rise"><h3 class="h3">한 번에 질문 하나</h3><p class="muted">할 일을 하나만 주고, 내가 대답할 때까지 기다립니다. 낯선 용어는 쉬운 예로 바로 설명합니다.</p></div>
+        <div class="card rise" style="--d:80ms"><h3 class="h3">답을 골라 주지 않기</h3><p class="muted">의심할 문장을 미리 짚거나 결함 목록, 제출 문단을 대신 쓰지 않습니다. 반응의 강도로도 정답을 흘리지 않습니다.</p></div>
+        <div class="card rise"><h3 class="h3">어디까지 읽었는지 밝히기</h3><p class="muted">원문, 초록, 내가 붙인 발췌, 미확인을 구분합니다. 없는 인용이나 쪽수를 지어내지 않고, 자기 설명이 틀리면 바로잡습니다.</p></div>
+        <div class="card rise" style="--d:80ms"><h3 class="h3">내 말은 내 말 그대로</h3><p class="muted">보고서 메모에는 내가 실제로 한 말만 글자 그대로 모읍니다. 튜터의 제안을 내 의견으로 바꿔 적지 않습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block cloud" id="questions">
+    <div class="wrap">
+      <div class="head rise">
+        <p class="eyebrow">내게 남는 힘</p>
+        <h2 class="h2">주장과 출처를 비교하는 다섯 질문</h2>
+        <p class="lead">튜터는 이 중 하나를 골라 묻습니다. 익숙해지면 AI 없이도 내가 먼저 던질 수 있는 질문입니다.</p>
+      </div>
+      <ol class="qs rise" id="qs">
+        <li><span class="k">대상</span><span class="v">누구·무엇을 조사했나요? 초안이 말한 범위와 같나요?</span></li>
+        <li><span class="k">조건</span><span class="v">어떤 환경과 설정에서 나온 결과인가요?</span></li>
+        <li><span class="k">측정값</span><span class="v">무엇을 어떤 단위로 세거나 쟀나요?</span></li>
+        <li><span class="k">동사</span><span class="v">원문도 초안만큼 강하게 단정했나요? ‘줄였다’와 ‘줄일 수 있다’는 달라요.</span></li>
+        <li><span class="k">전망과 실측</span><span class="v">실제로 해 본 결과인가요, 앞으로의 기대인가요?</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block get" id="get">
+    <div class="wrap">
+      <div class="head rise">
+        <p class="eyebrow">스킬 받기</p>
+        <h2 class="h2">쓰는 AI에 튜터를 넣으세요</h2>
+        <p class="lead">세 서비스 모두 같은 지침입니다. 자세한 설치 화면은 안내 슬라이드에서 단계별로 볼 수 있어요.</p>
+      </div>
+      <div class="grid3">
+        <div class="card rise">
+          <h3 class="h3">Claude</h3>
+          <span class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M11 4v2m0 2v2m0 2v2" stroke="#006376" stroke-width="2"/></svg>cad-evidence-tutor.zip</span>
+          <p class="muted"><span class="ui">Customize</span> › <span class="ui">Skills</span>에서 ZIP을 그대로 올립니다. 무료 요금제도 가능해요.</p>
+          <div class="actions"><a class="btn btn-brand" href="downloads/cad-evidence-tutor.zip" download>ZIP 받기</a><a class="how" href="slides/#4">설치 방법</a></div>
+        </div>
+        <div class="card rise" style="--d:80ms">
+          <h3 class="h3">Gemini</h3>
+          <span class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M9 13h7M9 16h7M9 10h4" stroke="#006376" stroke-width="1.8"/></svg>SKILL.md</span>
+          <p class="muted"><span class="ui">Customize</span> › <span class="ui">Skills</span>에서 SKILL.md 하나만 올립니다. 만 18세 이상, Google 계정이 필요해요.</p>
+          <div class="actions"><a class="btn btn-brand" href="downloads/SKILL.md" download="SKILL.md">SKILL.md 받기</a><a class="how" href="slides/#5">설치 방법</a></div>
+        </div>
+        <div class="card rise" style="--d:160ms">
+          <h3 class="h3">ChatGPT</h3>
+          <span class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#1f243c" stroke-width="1.6"/><path d="M11 4v2m0 2v2m0 2v2" stroke="#006376" stroke-width="2"/></svg>cad-evidence-tutor.zip</span>
+          <p class="muted"><span class="ui">Plugins</span> › <span class="ui">Skills</span>에서 ZIP을 올립니다. 메뉴가 없으면 SKILL.md를 대화에 첨부해요.</p>
+          <div class="actions"><a class="btn btn-brand" href="downloads/cad-evidence-tutor.zip" download>ZIP 받기</a><a class="how" href="slides/#6">설치 방법</a></div>
+        </div>
+      </div>
+      <p class="note rise">다른 과제에서도 쓸 수 있어요. 스킬 맨 아래 ‘과제 정보’ 절만 그 과제의 과목, 요구 사항, 자료 링크로 바꾸면 같은 방식으로 함께 읽습니다.</p>
+    </div>
+  </section>
+
+  <section class="band-end">
+    <div class="wrap">
+      <h2 class="h2 rise">준비됐다면, 첫 대화까지 함께 가 봅시다</h2>
+      <p class="lead rise">안내 슬라이드는 스킬 받기부터 설치, 첫 질문, 출처 확인, 내 말로 보고서 시작하기까지 차례로 보여 줍니다.</p>
+      <div class="cta rise"><a class="btn btn-white" href="slides/#1">안내 슬라이드 시작 →</a></div>
+      <p class="small rise">슬라이드는 PC나 태블릿의 가로 화면에서 보기 좋아요. 키보드 → 키로 넘깁니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CAD 설계 실무 · 학기말 과제 튜터</span>
+    <span>글꼴 Pretendard (SIL Open Font License 1.1)</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 첫 화면: 초안 문장의 ‘절반으로’에 형광펜 한 줄 (highlight-sweep)
+  const hl = document.getElementById('heroHl');
+  requestAnimationFrame(() => requestAnimationFrame(() => hl.classList.add('on')));
+
+  // 의미 단위로 한 번만 올라오기
+  const items = document.querySelectorAll('.rise');
+  if (reduced || !('IntersectionObserver' in window)) { items.forEach(e => e.classList.add('in')); }
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(e => io.observe(e));
+  }
+
+  // 다섯 질문: 보일 때 한 번 강조점이 차례로 옮겨 가고(focus-handoff) 모두 켜진 상태로 끝난다
+  const qs = document.getElementById('qs');
+  if (!reduced && 'IntersectionObserver' in window) {
+    const rows = [...qs.children];
+    const io2 = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io2.disconnect();
+      // 첫 항목을 켜는 순간에만 나머지를 흐리게 한다 — 모두 흐린 빈 구간이 생기지 않게
+      const show = li => rows.forEach(r => r.classList.toggle('cur', r === li));
+      setTimeout(() => { show(rows[0]); qs.classList.add('run'); }, 400);
+      rows.slice(1).forEach((li, i) => setTimeout(() => show(li), 400 + (i + 1) * 700));
+      setTimeout(() => { qs.classList.remove('run'); rows.forEach(r => r.classList.remove('cur')); }, 400 + rows.length * 700);
+    }, { threshold: 0.6 });
+    io2.observe(qs);
+  }
+})();
+</script>
+</body>
+</html>

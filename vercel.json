@@ -553,6 +553,10 @@
       "destination": "/pages/profile/work/noreut-galchi-album/"
     },
     {
+      "source": "/work/nox-riff-room/",
+      "destination": "/pages/profile/work/nox-riff-room/"
+    },
+    {
       "source": "/work/on-stage/",
       "destination": "/pages/profile/work/on-stage/"
     },

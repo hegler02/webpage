@@ -1957,6 +1957,42 @@
       "latest_deployed_at": "2026-09-12T05:33:20.511215+00:00"
     },
     {
+      "body_id": "nox-riff-room",
+      "title": "녹스의 녹음실 · Nox’s Riff Room — 웹에서 도는 작곡 공장",
+      "body_type": "SONGBODY",
+      "source_kinds": [
+        "visitor-request",
+        "web-agent",
+        "skill-driven-composition",
+        "suno-mcp",
+        "generated-cover",
+        "code-drawn-character"
+      ],
+      "tags": [
+        "heavy-metal",
+        "web-agent",
+        "agent-factory",
+        "suno",
+        "skill-driven",
+        "visitor-request",
+        "nightly-release",
+        "animated-character",
+        "nox-riff-room"
+      ],
+      "message_sentence": "방문자가 남긴 한 문장이 매일 밤 9시 곡이 된다. 웹에 사는 에이전트 녹스가 사운드 디자인 랩 스킬로 작곡안을 쓰고, Suno로 녹음하고, 커버를 그려 녹음실에 발매하며, 그 과정을 달 가면을 쓴 녹스가 박자에 맞춰 연주로 보여 준다.",
+      "thumbnail": {
+        "path": "assets/thumbnails/nox-riff-room.webp",
+        "alt": "달빛 비치는 녹음실에서 달 가면을 쓴 후드 차림의 녹스가 플라잉 V 기타를 들고 서 있고, 뒤로 Nocturne 앰프와 보름달 창문",
+        "width": 960,
+        "height": 540,
+        "focal_point": "52% 40%"
+      },
+      "canonical_url": "https://nox-riff-room.cheollian-worker.workers.dev/",
+      "status": "DEPLOYED",
+      "first_deployed_at": "2026-11-28T04:25:00+00:00",
+      "latest_deployed_at": "2026-11-28T05:20:00+00:00"
+    },
+    {
       "body_id": "on-stage",
       "title": "무대에 서다 — 김준호",
       "body_type": "STORYBODY",

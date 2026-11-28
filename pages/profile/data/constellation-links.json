@@ -528,6 +528,11 @@
         {
           "id": "video:IbfFBExKrkY",
           "reason": "오지 오스본에게 바치는 곡입니다."
+        },
+        {
+          "id": "nox-riff-room",
+          "reason": "방문자의 한 문장을 매일 밤 헤비메탈로 녹음해 발매하는, 웹에서 도는 녹스의 녹음실입니다.",
+          "status": "proposed"
         }
       ]
     },

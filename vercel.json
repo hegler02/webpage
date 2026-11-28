@@ -321,6 +321,10 @@
       "destination": "/pages/profile/work/bq2-read-with-me/"
     },
     {
+      "source": "/work/cad-evidence-tutor/",
+      "destination": "/pages/profile/work/cad-evidence-tutor/"
+    },
+    {
       "source": "/work/chamgyoyuk/",
       "destination": "/pages/profile/work/chamgyoyuk/"
     },

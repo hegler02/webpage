@@ -431,6 +431,39 @@
       "latest_deployed_at": "2026-09-30T08:17:39.131000+00:00"
     },
     {
+      "body_id": "cad-evidence-tutor",
+      "title": "AI와 함께 읽고, 판단은 내가 합니다 · CAD 과제 튜터",
+      "body_type": "SLIDEBODY",
+      "source_kinds": [
+        "education",
+        "lecture",
+        "skill-distribution",
+        "assignment-guide"
+      ],
+      "tags": [
+        "lecture",
+        "ai-literacy",
+        "ai-tutor",
+        "agent-skill",
+        "evidence-reading",
+        "cad",
+        "bim",
+        "landing-to-slides"
+      ],
+      "message_sentence": "AI를 막지도 대신 쓰게 두지도 않고, AI가 쓴 문장과 근거를 나란히 읽어 판단은 학생이 하도록 돕는 CAD 설계 실무 과제 튜터 스킬의 소개와 14장 설치·사용 안내.",
+      "thumbnail": {
+        "path": "assets/thumbnails/cad-evidence-tutor.webp",
+        "alt": "CAD 과제 튜터 소개 화면: ‘AI와 함께 읽고, 판단은 내가 합니다’ 제목과 AI 초안 문장 카드",
+        "width": 960,
+        "height": 540,
+        "focal_point": "50% 40%"
+      },
+      "canonical_url": "https://mirinaeman.com/pages/cad-evidence-tutor/",
+      "status": "DEPLOYED",
+      "first_deployed_at": "2026-11-28T10:11:56+00:00",
+      "latest_deployed_at": "2026-11-28T10:14:40+00:00"
+    },
+    {
       "body_id": "chamgyoyuk",
       "title": "참교육 — CHAMGYOYUK",
       "body_type": "SONGBODY",
@@ -1990,7 +2023,7 @@
       "canonical_url": "https://nox-riff-room.cheollian-worker.workers.dev/",
       "status": "DEPLOYED",
       "first_deployed_at": "2026-11-28T04:25:00+00:00",
-      "latest_deployed_at": "2026-11-28T05:20:00+00:00"
+      "latest_deployed_at": "2026-11-28T06:10:00+00:00"
     },
     {
       "body_id": "on-stage",

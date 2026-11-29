@@ -1821,6 +1821,34 @@
       "latest_deployed_at": "2026-09-06T05:53:51.461840+00:00"
     },
     {
+      "body_id": "mirinae-hall",
+      "title": "미리내 공연장",
+      "body_type": "SCREENBODY",
+      "source_kinds": [
+        "gaussian-splat",
+        "music-video"
+      ],
+      "tags": [
+        "metaverse",
+        "concert",
+        "webgl",
+        "realtime",
+        "music-video"
+      ],
+      "message_sentence": "작은 비행체를 타고 날아다니며 미리내맨 밴드의 공연을 누가 언제 들어와도 같은 장면으로 함께 본다.",
+      "thumbnail": {
+        "path": "assets/thumbnails/mirinae-hall.webp",
+        "alt": "푸른 조명이 비추는 공연장 무대와 전광판, 그 앞을 나는 작은 비행체들",
+        "width": 960,
+        "height": 540,
+        "focal_point": "50% 45%"
+      },
+      "canonical_url": "https://mirinae-hall.cheollian-worker.workers.dev/",
+      "status": "DEPLOYED",
+      "first_deployed_at": "2026-11-29T15:35:02+00:00",
+      "latest_deployed_at": "2026-11-29T15:35:02+00:00"
+    },
+    {
       "body_id": "mirinae-motion-atelier",
       "title": "미리내맨 모션 아뜰리에",
       "body_type": "KNOWLEDGEBODY",

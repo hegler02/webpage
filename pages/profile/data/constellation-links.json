@@ -1124,6 +1124,11 @@
         {
           "id": "paper:mobile-ar-digital-design-2011",
           "reason": "모바일 증강현실 기술과 디지털 디자인 활용을 다룬 논문입니다."
+        },
+        {
+          "id": "mirinae-hall",
+          "reason": "비행체를 타고 여럿이 같은 공연을 함께 보는 3D 공연장을 웹으로 만든 메타버스 공간입니다.",
+          "status": "proposed"
         }
       ]
     },

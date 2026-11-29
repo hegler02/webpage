@@ -533,6 +533,10 @@
       "destination": "/pages/profile/work/message-body-slide/"
     },
     {
+      "source": "/work/mirinae-hall/",
+      "destination": "/pages/profile/work/mirinae-hall/"
+    },
+    {
       "source": "/work/mirinae-motion-atelier/",
       "destination": "/pages/profile/work/mirinae-motion-atelier/"
     },

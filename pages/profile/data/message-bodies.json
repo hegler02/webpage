@@ -1838,15 +1838,15 @@
       "message_sentence": "작은 비행체를 타고 날아다니며 미리내맨 밴드의 공연을 누가 언제 들어와도 같은 장면으로 함께 본다.",
       "thumbnail": {
         "path": "assets/thumbnails/mirinae-hall.webp",
-        "alt": "객석과 바닥을 가득 채운 인형 관객 너머로 배너가 걸린 무대와 전광판이 보이는 공연장",
+        "alt": "꽃가루가 날리는 극장 무대와 전광판, 객석과 바닥을 가득 채운 인형 관객",
         "width": 960,
         "height": 540,
-        "focal_point": "50% 50%"
+        "focal_point": "50% 55%"
       },
       "canonical_url": "https://mirinae-hall.cheollian-worker.workers.dev/",
       "status": "DEPLOYED",
       "first_deployed_at": "2026-11-29T15:35:02+00:00",
-      "latest_deployed_at": "2026-11-29T22:54:22+00:00"
+      "latest_deployed_at": "2026-11-30T00:23:01+00:00"
     },
     {
       "body_id": "mirinae-motion-atelier",

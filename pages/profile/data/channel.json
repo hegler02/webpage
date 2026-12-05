@@ -3,6 +3,12 @@
     "home": "https://www.youtube.com/@themirinaemanproject",
     "items": [
       {
+        "id": "kJEHD95SbIc",
+        "title": "Last Train to Dawn",
+        "url": "https://www.youtube.com/watch?v=kJEHD95SbIc",
+        "image": "/assets/channel/kJEHD95SbIc.webp"
+      },
+      {
         "id": "M1V4PEy-NLk",
         "title": "오늘은 배를 보내요",
         "url": "https://www.youtube.com/watch?v=M1V4PEy-NLk",
